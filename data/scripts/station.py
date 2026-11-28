@@ -38,5 +38,10 @@ class Station(PhysicsEntity):
             self.game.gift_manager.spawn_gift((self.rect.centerx - Gift.SPRITE_WIDTH//2, self.rect.bottom))
         self.update_cleanup()
 
+        if self.real_pos.x + self.SPRITE_WIDTH > config.GAME_SIZE_WIDTH + self.SPRITE_WIDTH:
+            self.real_pos = pygame.Vector2(-self.SPRITE_WIDTH + 2, self.pos.y)
+        if self.real_pos.x < -self.SPRITE_WIDTH:
+          self.real_pos = pygame.Vector2(config.GAME_SIZE_WIDTH - 2, self.real_pos.y)
+
     def update_cleanup(self):
         self.clicked = False
