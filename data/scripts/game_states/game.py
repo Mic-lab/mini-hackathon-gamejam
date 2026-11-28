@@ -82,4 +82,4 @@ class Game(State):
         self.cam_offset += v
 
     def on_game_over(self):
-        self.handler.transition_to(self.handler.states.menu)
+        self.handler.transition_to(self.handler.states.Menu)

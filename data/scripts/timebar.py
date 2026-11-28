@@ -4,8 +4,8 @@ from . import colors
 
 class TimeBar():
 
-    MAX_TIMEMS = 20000
-    OUTTER_WIDTH = 80
+    MAX_TIMEMS = 10000
+    OUTTER_WIDTH = 100
     OUTTER_HEIGHT = 16
     MARGIN = 2
     HITTARGT_AMOUNTMS = 1000
