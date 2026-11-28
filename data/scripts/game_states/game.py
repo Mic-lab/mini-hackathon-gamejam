@@ -17,9 +17,17 @@ class Game(State):
         }
         ## station initialization
         self.station = Station()
-        self.station.__init__()
+        self.spawn_manager = SpawnManager()
 
     def sub_update(self):
+
+
+        # Update -------------------------
+        self.station.update()
+        self.spawn_manager.update()
+
+
+
         self.game_surf.fill((20, 20, 20))
 
         # Update Buttons
@@ -31,6 +39,9 @@ class Game(State):
                 if key == 'menu':
                     self.handler.transition_to(self.handler.states.Menu)
 
-        # Update Station
-        self.station.update()
+
+
+        # Render -------------------------
+
         self.station.render(self.game_surf)
+        self.spawn_manager.render(self.game_surf)
