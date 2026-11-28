@@ -22,14 +22,12 @@ class Game(State):
 
         self.particle_gens = []
 
-
         ## station initialization
-        self.station = Station()
         self.spawn_manager = SpawnManager(self)
         self.gift_manager = GiftManager()
+        self.station = Station(self.gift_manager)
 
     def sub_update(self):
-
 
         # Update -------------------------
         self.station.update(inputs=self.inputs)
@@ -49,8 +47,6 @@ class Game(State):
             if btn.clicked:
                 if key == 'menu':
                     self.handler.transition_to(self.handler.states.Menu)
-
-
 
         # Render -------------------------
         for particle_gen in self.particle_gens:
