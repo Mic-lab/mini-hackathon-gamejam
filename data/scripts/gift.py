@@ -6,7 +6,7 @@ class Gift(PhysicsEntity):
     SPRITE_HEIGHT = 16
 
     def __init__(self, pos, exp):
-        super().__init__(pos=pos, name='gift', action='idle', vel=(0, 0), acceleration=(0, 1))
+        super().__init__(pos=pos, name='gift', action='idle', vel=(0, 0), acceleration=(0, 1), max_vel_y=5)
         self.ttl = exp
 
     def update(self):

@@ -48,11 +48,12 @@ class Entity:
 
 class PhysicsEntity(Entity):
 
-    def __init__(self, vel=(0, 0), acceleration=(0, 0), max_vel=9999, *args, **kwargs):
+    def __init__(self, vel=(0, 0), acceleration=(0, 0), max_vel=9999, max_vel_y=9999, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.vel = Vector2(vel)
         self.acceleration = Vector2(acceleration)
         self.max_vel = max_vel
+        self.max_vel_y = max_vel_y
         self.collision_directions = {'up': False,
                                      'right': False,
                                      'down': False,
@@ -68,6 +69,7 @@ class PhysicsEntity(Entity):
 
         self.move(rects)
         self.vel += self.acceleration
+        self.vel.y = min(self.vel.y, self.max_vel_y)
         if self.vel.length() > self.max_vel:
             self.vel.scale_to_length(self.max_vel)
 
