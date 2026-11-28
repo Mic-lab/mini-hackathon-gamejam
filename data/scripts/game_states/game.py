@@ -53,7 +53,7 @@ class Game(State):
                 if key == 'menu':
                     self.handler.transition_to(self.handler.states.Menu)
 
-        self.cam_offset = 0.1*pygame.Vector2(self.inputs['game_mouse_pos'])
+        # self.cam_offset = 0.1*pygame.Vector2(self.inputs['game_mouse_pos'])
         self.cam_offset *= 0.9
 
         # Render -------------------------
