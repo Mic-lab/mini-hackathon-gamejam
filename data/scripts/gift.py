@@ -50,8 +50,6 @@ class Gift(PhysicsEntity):
         #     self.game.timebar.tick(self.game.timebar.MISSTARGT_AMOUNTMS)
 
         self.game.timebar.tick(self.game.timebar.HITTARGT_AMOUNTMS)
-
-        self.game.timebar.tick(self.game.timebar.HITTARGT_AMOUNTMS)
         collided_entity.on_gift_contact(self)
         
         self.collided_entity = collided_entity

@@ -24,7 +24,7 @@ class SpawnThing(Entity):
 
 
         if self.complete:
-            v = int(self.game.timebar.HITTARGT_AMOUNTMS * 0.2)
+            v = int(self.game.timebar.HITTARGT_AMOUNTMS_REDUCED)
         else:
             v = self.game.timebar.HITTARGT_AMOUNTMS
             self.complete = True
