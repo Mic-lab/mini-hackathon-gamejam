@@ -17,8 +17,8 @@ class Station(PhysicsEntity):
         self.e_speed = self.BASE_E_SPEED
         super().__init__(pos=(config.GAME_SIZE_WIDTH//2 -self.SPRITE_WIDTH//2, 0), name='station', action='idle')
 
-    def update(self, inputs, click_sound='click.wav'):
-        super().update()
+    def update(self, inputs, collisions, click_sound='click.wav'):
+        super().update(collisions)
         if self.disabled:
             return
 

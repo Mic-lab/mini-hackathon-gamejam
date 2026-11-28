@@ -20,7 +20,10 @@ class GiftManager:
         #     ground_obj_rects.append(ground_obj.rect)
 
         for gift in self.gifts:
-            gift.update(self.game.spawn_manager.spawned_objs)
+            collisions = self.game.spawn_manager.spawned_objs.copy()
+            if self.game.boss:
+                collisions.append(self.game.boss)
+            gift.update(collisions)
         self.clear_expired_gifts()
 
     def render(self, surf, offset=(0, 0)):
