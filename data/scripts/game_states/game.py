@@ -80,3 +80,6 @@ class Game(State):
         v = pygame.Vector2(intensity)
         v.rotate_ip(random.randint(1, 360))
         self.cam_offset += v
+
+    def on_game_over(self):
+        self.handler.transition_to(self.handler.states.menu)
