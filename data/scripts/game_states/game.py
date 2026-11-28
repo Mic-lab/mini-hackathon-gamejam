@@ -3,6 +3,7 @@ from .state import State
 # from .menu import Menu
 from ..button import Button
 from ..font import fonts
+from ..station import Station
 
 class Game(State):
 
@@ -13,6 +14,9 @@ class Game(State):
         self.buttons = {
             'menu': Button(rects[0], 'back', 'basic'),
         }
+        ## station initialization
+        self.station = Station()
+        self.station.__init__()
 
     def sub_update(self):
         self.game_surf.fill((20, 20, 20))
@@ -25,3 +29,7 @@ class Game(State):
             if btn.clicked:
                 if key == 'menu':
                     self.handler.transition_to(self.handler.states.Menu)
+
+        # Update Station
+        self.station.update()
+        self.station.render(self.game_surf)
