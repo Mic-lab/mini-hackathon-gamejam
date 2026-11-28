@@ -75,10 +75,17 @@ class Game(State):
         ## Render at the end always
         self.station.render(self.game_surf, offset=int_offset.copy())
 
+        new_flashing_texts = []
         for surf, timer, pos in self.flashing_texts:
             pos[1] -= 1
             pos[0] -= self.spawn_manager.rotation_speed
+            surf.set_alpha((1-timer.ratio)*255)
             self.game_surf.blit(surf, pos)
+            timer.update()
+            if timer.done:
+                continue
+            new_flashing_texts.append((surf, timer, pos))
+        self.flashing_texts = new_flashing_texts
 
         # Shader -------------------------
         shader_handler.vars['curvature'] = 1

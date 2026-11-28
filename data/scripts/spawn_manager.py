@@ -1,7 +1,7 @@
 import pygame
 from pygame import Vector2
 from . import colors
-
+from .font import fonts
 from .timer import Timer
 from . import sfx
 from .entity import Entity, PhysicsEntity
@@ -17,12 +17,53 @@ class SpawnThing(Entity):
         self.complete = False
 
     def on_gift_contact(self, gift):
-        if self.complete: return
         sfx.sounds['success.wav'].play()
-        self.complete = True
-        print(self.name)
         self.animation.set_action('complete')
-        self.game.spawn_manager.circles.append((self, Timer(30)))
+        self.game.spawn_manager.circles.append((self, Timer(20)))
+
+
+
+        if self.complete:
+            v = int(self.game.timebar.HITTARGT_AMOUNTMS * 0.2)
+        else:
+            v = self.game.timebar.HITTARGT_AMOUNTMS
+            self.complete = True
+        text_surf = fonts['regular'].get_surf(f'+ {v}')
+        self.game.flashing_texts.append((text_surf, Timer(60), list(self.rect.center)))
+        
+        def p1():
+            base_particle = ParticleGenerator.TEMPLATES['sparks']['base_particle']()
+            base_particle.color = (255, 100, 120)
+            return base_particle
+
+        def p2():
+            base_particle = ParticleGenerator.TEMPLATES['sparks']['base_particle']()
+            base_particle.color = (100, 255, 120)
+            return base_particle
+
+        def p3():
+            base_particle = ParticleGenerator.TEMPLATES['sparks']['base_particle']()
+            base_particle.color = (240, 240, 255)
+            return base_particle
+
+        for i in range(1):
+            for p in (p1, p2, p3):
+                particle_gen = ParticleGenerator.from_template(
+                        self.rect.center,
+                        'sparks',
+                        base_particle=p
+                        )
+                self.game.particle_gens.append(particle_gen)
+
+        self.game.shake_screen(2)
+
+
+
+
+
+
+
+
     
     def on_removal(self):
         pass
@@ -113,7 +154,12 @@ class SpawnManager:
         for obj in self.spawned_objs:
             obj.render(surf, offset=offset)
 
+        new_circles = []
         for house, timer in self.circles:
-            w = 20
-            r = 20*(timer.ratio)
-            # pygame.draw.circle(surf, colors.RED_1, house.rect.center, r, w)
+            w = int(20 * (1-timer.ratio)) + 1
+            r = int(40*(timer.ratio)) + 1
+            pygame.draw.circle(surf, colors.RED_1, house.rect.center, r, w)
+            if timer.done:
+                continue
+            new_circles.append((house, timer))
+        self.circles = new_circles

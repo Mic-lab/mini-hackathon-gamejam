@@ -44,45 +44,15 @@ class Gift(PhysicsEntity):
 
     def on_collide(self, collided_entity):
 
-        if collided_entity.complete == False:
-            self.game.timebar.tick(self.game.timebar.HITTARGT_AMOUNTMS)
-        else:
-            self.game.timebar.tick(self.game.timebar.MISSTARGT_AMOUNTMS)
+        # if collided_entity.complete == False:
+        #     self.game.timebar.tick(self.game.timebar.HITTARGT_AMOUNTMS)
+        # else:
+        #     self.game.timebar.tick(self.game.timebar.MISSTARGT_AMOUNTMS)
 
         self.game.timebar.tick(self.game.timebar.HITTARGT_AMOUNTMS)
 
-        v = self.game.timebar.HITTARGT_AMOUNTMS
-        text_surf = fonts['regular'].get_surf(f'+ {v}')
-        self.game.flashing_texts.append((text_surf, Timer(60), list(self.rect.center)))
-
-        
-        def p1():
-            base_particle = ParticleGenerator.TEMPLATES['sparks']['base_particle']()
-            base_particle.color = (255, 100, 120)
-            return base_particle
-
-        def p2():
-            base_particle = ParticleGenerator.TEMPLATES['sparks']['base_particle']()
-            base_particle.color = (100, 255, 120)
-            return base_particle
-
-        def p3():
-            base_particle = ParticleGenerator.TEMPLATES['sparks']['base_particle']()
-            base_particle.color = (240, 240, 255)
-            return base_particle
-
-        for i in range(1):
-            for p in (p1, p2, p3):
-                particle_gen = ParticleGenerator.from_template(
-                        collided_entity.rect.center,
-                        'sparks',
-                        base_particle=p
-                        )
-                self.game.particle_gens.append(particle_gen)
-
+        self.game.timebar.tick(self.game.timebar.HITTARGT_AMOUNTMS)
         collided_entity.on_gift_contact(self)
         
-        self.game.shake_screen(2.5)
-
         self.collided_entity = collided_entity
         return super().on_collide(collided_entity)

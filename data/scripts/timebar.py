@@ -20,6 +20,8 @@ class TimeBar():
         self.game_over_triggered = False
 
     def tick(self, dtms):
+        # if dtms < 0: return # TEMPORARY DELETE ME
+
         if self.tick_disabled == True:
             return
         if (self.time > -self.COYOTE_TMMEMS):
