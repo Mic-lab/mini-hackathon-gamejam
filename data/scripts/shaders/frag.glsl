@@ -5,6 +5,8 @@ uniform float transitionTimer;
 uniform int transitionState;
 uniform float shakeTimer = -1.0;
 uniform float caTimer = -1.0;
+uniform int curvature = 1;
+uniform float screen_width;
 in vec2 uvs;
 out vec4 f_color;
 
@@ -23,7 +25,12 @@ float linearEase(float x) {
 }
 
 void main() {
-    f_color = vec4(texture(canvasTex, uvs).rgb, 1.0);
+    // Curvature
+    vec2 uvs2 = uvs;
+    if (curvature == 0) {
+        uvs2 = vec2(uvs.x, uvs.y + -0.3*pow(uvs.x-0.5, 2));
+    }
+    f_color = vec4(texture(canvasTex, uvs2).rgb, 1.0);
     float centerDist = distance(uvs, vec2(0.5, 0.5));
 
     // Blurry shake

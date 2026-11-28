@@ -1,6 +1,7 @@
 import pygame
 from .state import State
 # from .menu import Menu
+from ..mgl import shader_handler
 from ..button import Button
 from ..font import fonts
 from ..spawn_manager import SpawnManager
@@ -54,5 +55,7 @@ class Game(State):
 
         self.spawn_manager.render(self.game_surf)
         self.gift_manager.render(self.game_surf)
+
         ## Render at the end always
         self.station.render(self.game_surf)
+        shader_handler.vars['curvature'] = 1
