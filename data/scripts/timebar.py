@@ -17,7 +17,7 @@ class TimeBar():
         self.game = game
         self.pos = pygame.Vector2(8, 8)
         self.fill_percent = 1.0
-        self.tick_disabled = False
+        self.tick_disabled = True
         self.game_over_triggered = False
 
     def tick(self, dtms):

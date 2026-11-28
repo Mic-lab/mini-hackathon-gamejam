@@ -16,6 +16,7 @@ from .. import colors
 from .. import config
 from .. import sfx
 from ..boss import Boss
+from ..timer import Timer
 
 class Game(State):
 
@@ -43,10 +44,9 @@ class Game(State):
         self.flashing_texts = []
         self.bossTransitionTimerStart = Timer(self.BOSS_TRANSITION_START)
         self.bossTransitionTimerEnd = Timer(self.BOSS_TRANSITION_START + self.BOSS_TRANSITION_DURATION)
-
         self.boss = None
-        self.spawning_boss = False
-        self.spawn_boss()
+        # 0 = boss start, 1 = boss end
+        self.transitionFlags = [False, False]
 
     def spawn_boss(self):
         self.boss = Boss(self, (100, 100))
@@ -62,10 +62,10 @@ class Game(State):
         self.bossTransitionTimerEnd.update()
 
         if (self.bossTransitionTimerStart.done):
-            self.spawn_manager.disabled = True
+            self.on_boss_transition_start()
 
         if (self.bossTransitionTimerEnd.done):
-            self.spawn_manager.disabled = True
+            self.on_boss_transition_end()
 
         self.particle_gens = ParticleGenerator.update_generators(self.particle_gens)
 
@@ -96,7 +96,7 @@ class Game(State):
         self.spawn_manager.render(self.game_surf, offset=int_offset.copy())
         self.gift_manager.render(self.game_surf, offset=int_offset.copy())
         self.timebar.render(self.game_surf, offset=self.cam_offset.copy())
-        if self.boss: self.boss.render(self.game_surf, offset=int_offset)
+        if self.boss: self.boss.render(self.game_surf, offset=int_offset.copy())
         ## Render at the end always
         self.station.render(self.game_surf, offset=int_offset.copy())
 
@@ -127,3 +127,12 @@ class Game(State):
         pygame.mixer.music.stop()
         self.handler.run_data['time'] = time.time() - self.alive_timer_start
         self.handler.transition_to(self.handler.states.Menu)
+
+    def on_boss_transition_start(self):
+        self.spawn_manager.disabled = True
+        self.transitionFlags[0] = True
+
+    def on_boss_transition_end(self):
+        self.spawn_manager.disabled = True
+        self.spawn_boss()
+        self.transitionFlags[1] = True

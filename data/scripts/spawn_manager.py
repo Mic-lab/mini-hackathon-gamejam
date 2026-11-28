@@ -104,7 +104,7 @@ class House(SpawnThing):
 
 class SpawnManager:
 
-    def __init__(self, game) -> None:
+    def __init__(self, game, initialSpawnDelay = 0) -> None:
         self.game = game
         self.spawned_objs = []
         self.t = 0
