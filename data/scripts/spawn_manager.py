@@ -1,15 +1,59 @@
+from pygame import Vector2
+
+from .timer import Timer
+
 from .entity import Entity, PhysicsEntity
+from .particle import ParticleGenerator
 from . import config
 
 class SpawnThing(Entity):
+
+    def __init__(self, game, *args, **kwargs):
+        self.game = game
+        super().__init__(*args, **kwargs)
+
     
+    def on_removal(self):
+        pass
+
+class House(SpawnThing):
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.t = 0
+
+    def update(self):
+
+
+        if self.t % 4 == 0:
+            def particle_creator():
+                base_particle = ParticleGenerator.TEMPLATES['smoke']['base_particle']()
+                base_particle.vel[0] = -self.game.spawn_manager.rotation_speed
+                return base_particle
+            particle_gen = ParticleGenerator.from_template(
+                    self.rect.center,
+                    'smoke',
+                    base_particle=particle_creator)
+
+            self.particle_generator = particle_gen
+
+            self.particle_generator.pos = self.rect.midtop + Vector2(5, 2)
+            self.particle_generator.timer = Timer(1)
+            self.game.particle_gens.append(self.particle_generator)
+        self.t += 1
+        return super().update()
+
+    def render(self, surf, offset=(0, 0)):
+        return super().render(surf, offset)
+
     def on_removal(self):
         pass
 
 
 class SpawnManager:
 
-    def __init__(self) -> None:
+    def __init__(self, game) -> None:
+        self.game = game
         self.spawned_objs = []
         self.t = 0
         self.rotation_speed = 3
@@ -27,8 +71,11 @@ class SpawnManager:
             new_objs.append(obj)
 
 
-        spawned_obj = SpawnThing(pos=(config.screen_size[0], config.GROUND_LEVEL), name='side', action='idle')
-        # spawned_obj = Entity(pos=(config.screen_size[0], 0), name='side', action='idle')
+        if 1:
+            spawned_obj = House(self.game,
+                                pos=(config.screen_size[0], config.GROUND_LEVEL),
+                                name='house', action='idle')
+            spawned_obj.real_pos[1] -= 60
         # spawned_obj.real_pos[1] -= spawned_obj.rect.h
 
         if self.t % 60 == 59:
