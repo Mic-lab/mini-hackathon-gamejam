@@ -4,7 +4,7 @@ from . import colors
 
 class TimeBar():
     MAX_TIMEMS = 10000
-    OUTTER_WIDTH = 120
+    OUTTER_WIDTH = config.GAME_SIZE_WIDTH - 2*4*2
     OUTTER_HEIGHT = 16
     MARGIN = 2
     HITTARGT_AMOUNTMS = 1000

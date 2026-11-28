@@ -22,7 +22,7 @@ class Station(PhysicsEntity):
         if self.disabled:
             return
 
-        if inputs['pressed'].get('mouse1'):
+        if inputs['pressed'].get('mouse1') or inputs['pressed'].get('space'):
             self.clicked = True
 
         self.vel = [0, 0]

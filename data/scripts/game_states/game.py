@@ -39,7 +39,6 @@ class Game(State):
         self.flashing_texts = []
 
     def sub_update(self):
-
         # Update -------------------------
         self.station.update(inputs=self.inputs)
         self.spawn_manager.update()
