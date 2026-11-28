@@ -43,7 +43,6 @@ class Game(State):
 
         self.particle_gens = ParticleGenerator.update_generators(self.particle_gens)
 
-        # self.game_surf.fill(colors.BG)
         bg = Animation.img_db['bg']
         bg_pos = 0.5*pygame.Vector2(config.GAME_SIZE) - 0.5*pygame.Vector2(bg.get_size())
         self.game_surf.blit(bg, bg_pos + self.cam_offset)
@@ -59,22 +58,25 @@ class Game(State):
 
         # self.cam_offset = 0.1*pygame.Vector2(self.inputs['game_mouse_pos'])
         self.cam_offset *= 0.9
+        int_offset = pygame.Vector2(int(self.cam_offset[0]), int(self.cam_offset[1]))
 
         # Render -------------------------
         for particle_gen in self.particle_gens:
-            particle_gen.render(self.game_surf, self.cam_offset.copy())
+            particle_gen.render(self.game_surf, int_offset.copy())
 
-        print(self.cam_offset)
-        self.spawn_manager.render(self.game_surf, offset=self.cam_offset.copy())
-        self.gift_manager.render(self.game_surf, offset=self.cam_offset.copy())
+        self.spawn_manager.render(self.game_surf, offset=int_offset.copy())
+        self.gift_manager.render(self.game_surf, offset=int_offset.copy())
         self.timebar.render(self.game_surf, offset=self.cam_offset.copy())
         ## Render at the end always
-        self.station.render(self.game_surf, offset=self.cam_offset.copy())
+        self.station.render(self.game_surf, offset=int_offset.copy())
+
+        # Shader -------------------------
+        shader_handler.vars['curvature'] = 1
+        shader_handler.surfs['perlinNoise'] = Animation.img_db['noise']
+        shader_handler.vars['scroll'] = self.spawn_manager.scroll
+
 
     def shake_screen(self, intensity):
         v = pygame.Vector2(intensity)
         v.rotate_ip(random.randint(1, 360))
         self.cam_offset += v
-
-    # Shader -------------------------
-    shader_handler.vars['curvature'] = 1

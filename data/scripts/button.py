@@ -2,6 +2,7 @@ import pygame
 import colorsys
 from copy import deepcopy
 from .font import fonts
+from .colors import RED_1
 from . import sfx
 
 class Button:
@@ -9,12 +10,12 @@ class Button:
     presets = {
         'basic': {
             'colors': {'border': [23, 25, 27], 
-                       'fill': [74, 138, 99], 
+                       'fill': RED_1, 
                        'text': [127, 235, 144]}
         },
         'basic': {
-            'colors': {'border': [91, 77, 76], 
-                       'fill': [151, 134, 125], 
+            'colors': {'border': (100, 40, 40), 
+                       'fill': RED_1, 
                        'text': [240, 240, 240] }
         },
     }

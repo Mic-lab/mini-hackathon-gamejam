@@ -1,4 +1,5 @@
 import pygame
+import random
 from .entity import PhysicsEntity 
 from .particle import ParticleGenerator
 
@@ -8,13 +9,16 @@ class Gift(PhysicsEntity):
 
     def __init__(self, game, pos, exp):
         self.game = game
-        super().__init__(pos=pos, name='gift', action='idle', vel=(0, 0), acceleration=(0, 1), max_vel_y=5)
+        name = random.choice(('gift', 'gift2'))
+        super().__init__(pos=pos, name=name, action='idle', vel=(0, 0), acceleration=(0, 1), max_vel_y=3)
         self.ttl = exp
         self.collided_entity = None
+        self.t = 0
 
     def update(self, rects):
         super().update(rects)
         self.ttl -= 1
+        self.t += 1
 
     @property
     def is_alive(self):
@@ -22,6 +26,12 @@ class Gift(PhysicsEntity):
         if self.collided_entity:
             return False
         return True
+
+    @property
+    def img(self):
+        og_img = super().img
+        return pygame.transform.rotate(og_img, self.t*10)
+
 
     def on_collide(self, collided_entity):
 
@@ -42,7 +52,7 @@ class Gift(PhysicsEntity):
             base_particle.color = (240, 240, 255)
             return base_particle
 
-        for i in range(2):
+        for i in range(1):
             for p in (p1, p2, p3):
                 particle_gen = ParticleGenerator.from_template(
                         self.rect.center,
@@ -51,7 +61,7 @@ class Gift(PhysicsEntity):
                         )
                 self.game.particle_gens.append(particle_gen)
         
-        self.game.shake_screen(3)
+        self.game.shake_screen(2.5)
 
         self.collided_entity = collided_entity
         return super().on_collide(collided_entity)
