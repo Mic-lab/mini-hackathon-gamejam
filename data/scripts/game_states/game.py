@@ -16,6 +16,7 @@ from .. import colors
 from .. import config
 from .. import sfx
 from ..boss import Boss
+from ..timer import Timer
 
 class Game(State):
 
