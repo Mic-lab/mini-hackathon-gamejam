@@ -15,8 +15,12 @@ import random
 from .. import colors
 from .. import config
 from .. import sfx
+from ..timer import Timer
 
 class Game(State):
+
+    BOSS_TRANSITION_START = config.fps * 10
+    BOSS_TRANSITION_DURATION = config.fps * 5
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -37,6 +41,8 @@ class Game(State):
         self.timebar = TimeBar(self)
         self.alive_timer_start = time.time()
         self.flashing_texts = []
+        self.bossTransitionTimerStart = Timer(self.BOSS_TRANSITION_START)
+        self.bossTransitionTimerEnd = Timer(self.BOSS_TRANSITION_START + self.BOSS_TRANSITION_DURATION)
 
     def sub_update(self):
         # Update -------------------------
@@ -44,6 +50,14 @@ class Game(State):
         self.spawn_manager.update()
         self.gift_manager.update()
         self.timebar.update()
+        self.bossTransitionTimerStart.update()
+        self.bossTransitionTimerEnd.update()
+
+        if (self.bossTransitionTimerStart.done):
+            self.spawn_manager.disabled = True
+
+        if (self.bossTransitionTimerEnd.done):
+            self.spawn_manager.disabled = True
 
         self.particle_gens = ParticleGenerator.update_generators(self.particle_gens)
 

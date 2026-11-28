@@ -112,9 +112,9 @@ class SpawnManager:
         self.scroll = 0
         self.next_t = 1
         self.circles = []
+        self.disabled = False
 
     def update(self):
-
         new_objs = []
         for obj in self.spawned_objs:
             obj.real_pos[0] -= self.rotation_speed
@@ -126,18 +126,18 @@ class SpawnManager:
             new_objs.append(obj)
 
 
-        if self.t % self.next_t == 0:
+        if self.t % self.next_t == 0 and self.disabled == False:
 
             if 1:
                 name = random.choice(('house', 'house1', 'house2'))
                 spawned_obj = House(self.game,
-                                    pos=(config.screen_size[0], config.GROUND_LEVEL),
+                                    pos=(config.GAME_SIZE_WIDTH, config.GROUND_LEVEL),
                                     name=name, action='idle')
                 spawned_obj.real_pos[1] -= 70
 
 
             self.spawned_objs.append(spawned_obj)
-            self.next_t = random.randint(20, 60)
+            self.next_t = random.randint(30, 80)
             self.t = 0
 
 

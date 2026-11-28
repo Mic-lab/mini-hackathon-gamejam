@@ -5,6 +5,8 @@ from .entity import PhysicsEntity
 from .particle import ParticleGenerator
 from .font import fonts
 from .timer import Timer
+from . import sfx
+from .spawn_manager import House
 
 class Gift(PhysicsEntity):
     SPRITE_WIDTH = 16
@@ -29,6 +31,7 @@ class Gift(PhysicsEntity):
             if self.real_pos.y > config.GAME_SIZE_HEIGHT - 16:
                 self.missed = True
                 self.game.timebar.tick(self.game.timebar.MISSTARGT_AMOUNTMS)
+                sfx.sounds['error.wav'].play()
 
     @property
     def is_alive(self):
@@ -51,6 +54,8 @@ class Gift(PhysicsEntity):
 
         self.game.timebar.tick(self.game.timebar.HITTARGT_AMOUNTMS)
         collided_entity.on_gift_contact(self)
+        
+        print(type(collided_entity) == House)
         
         self.collided_entity = collided_entity
         return super().on_collide(collided_entity)
