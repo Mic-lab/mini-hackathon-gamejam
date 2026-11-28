@@ -15,7 +15,7 @@ import random
 from .. import colors
 from .. import config
 from .. import sfx
-from ..timer import Timer
+from ..boss import Boss
 
 class Game(State):
 
@@ -44,9 +44,17 @@ class Game(State):
         self.bossTransitionTimerStart = Timer(self.BOSS_TRANSITION_START)
         self.bossTransitionTimerEnd = Timer(self.BOSS_TRANSITION_START + self.BOSS_TRANSITION_DURATION)
 
+        self.boss = None
+        self.spawning_boss = False
+        self.spawn_boss()
+
+    def spawn_boss(self):
+        self.boss = Boss(self, (100, 100))
+
     def sub_update(self):
         # Update -------------------------
-        self.station.update(inputs=self.inputs)
+        collisions = []
+        self.station.update(self.inputs, collisions=collisions)
         self.spawn_manager.update()
         self.gift_manager.update()
         self.timebar.update()
@@ -60,6 +68,9 @@ class Game(State):
             self.spawn_manager.disabled = True
 
         self.particle_gens = ParticleGenerator.update_generators(self.particle_gens)
+
+        if self.boss:
+            self.boss.update([self.station])
 
         bg = Animation.img_db['bg']
         bg_pos = 0.5*pygame.Vector2(config.GAME_SIZE) - 0.5*pygame.Vector2(bg.get_size())
@@ -85,6 +96,7 @@ class Game(State):
         self.spawn_manager.render(self.game_surf, offset=int_offset.copy())
         self.gift_manager.render(self.game_surf, offset=int_offset.copy())
         self.timebar.render(self.game_surf, offset=self.cam_offset.copy())
+        if self.boss: self.boss.render(self.game_surf, offset=int_offset)
         ## Render at the end always
         self.station.render(self.game_surf, offset=int_offset.copy())
 

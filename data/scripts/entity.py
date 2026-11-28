@@ -122,7 +122,9 @@ class PhysicsEntity(Entity):
 
                 v = Vector2(0, 0)
                 v[axis] = delta
-                self.change_pos(-v)
+                if self.name != 'boss':
+                    self.change_pos(-v)
+
                 if direction: self.collision_directions[direction] = True
                 self.on_collide(e)
                 return
