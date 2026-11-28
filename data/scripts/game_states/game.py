@@ -72,4 +72,5 @@ class Game(State):
         v.rotate_ip(random.randint(1, 360))
         self.cam_offset += v
 
-        shader_handler.vars['curvature'] = 1
+    # Shader -------------------------
+    shader_handler.vars['curvature'] = 1
