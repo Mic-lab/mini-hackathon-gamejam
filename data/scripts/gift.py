@@ -10,7 +10,8 @@ class Gift(PhysicsEntity):
     def __init__(self, game, pos, exp):
         self.game = game
         name = random.choice(('gift', 'gift2'))
-        super().__init__(pos=pos, name=name, action='idle', vel=(0, 0), acceleration=(0, 1), max_vel_y=3)
+        flip = random.choice(([True, False], [False, False]))
+        super().__init__(pos=pos, name=name, action='idle', vel=(0, 0), acceleration=(0, 1), max_vel_y=3, flip=flip)
         self.ttl = exp
         self.collided_entity = None
         self.t = 0
@@ -31,7 +32,6 @@ class Gift(PhysicsEntity):
     def img(self):
         og_img = super().img
         return pygame.transform.rotate(og_img, self.t*10)
-
 
     def on_collide(self, collided_entity):
 

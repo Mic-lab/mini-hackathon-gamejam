@@ -10,7 +10,7 @@ class TimeBar():
     MARGIN = 2
     HITTARGT_AMOUNTMS = 1000
     MISSTARGT_AMOUNTMS = 100
-    COYOTE_TMMEMS = 500
+    COYOTE_TMMEMS = 300
 
     def __init__(self, game):
         self.time = TimeBar.MAX_TIMEMS

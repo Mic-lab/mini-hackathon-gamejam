@@ -9,8 +9,12 @@ class Station(Entity):
     SPRITE_WIDTH = 64
     SPRITE_HEIGHT = 64
 
+<<<<<<< HEAD
     def __init__(self, game, disabled = False):
         # Initialize the station with a name and location
+=======
+    def __init__(self, gift_manager, disabled = False):
+>>>>>>> 6fe9c20 (randomly flip gift on x axis)
         print("Station initialized")
         self.clicked = False
         self.game = game
@@ -32,4 +36,3 @@ class Station(Entity):
 
     def update_cleanup(self):
         self.clicked = False
-        # print("Station cleaned up")

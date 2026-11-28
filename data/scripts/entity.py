@@ -4,10 +4,10 @@ from pygame import Vector2
 from .animation import Animation
     
 class Entity:
-    def __init__(self, pos, name, action=None):
+    def __init__(self, pos, name, action=None, flip=None):
         self.real_pos = Vector2(pos)
         self.name = name
-        self.animation = Animation(name, action)
+        self.animation = Animation(name, action, flip)
 
     @property
     def pos(self):
