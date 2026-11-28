@@ -44,6 +44,11 @@ class Gift(PhysicsEntity):
 
     def on_collide(self, collided_entity):
 
+        if collided_entity.complete == False:
+            self.game.timebar.tick(self.game.timebar.HITTARGT_AMOUNTMS)
+        else:
+            self.game.timebar.tick(self.game.timebar.MISSTARGT_AMOUNTMS)
+
         self.game.timebar.tick(self.game.timebar.HITTARGT_AMOUNTMS)
 
         v = self.game.timebar.HITTARGT_AMOUNTMS

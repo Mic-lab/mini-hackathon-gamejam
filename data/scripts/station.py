@@ -8,22 +8,30 @@ from .particle import ParticleGenerator
 class Station(PhysicsEntity):
     SPRITE_WIDTH = 64
     SPRITE_HEIGHT = 64
+    BASE_E_SPEED = 3
 
     def __init__(self, game, disabled = False):
-        # Initialize the station with a name and location
-        print("Station initialized")
         self.clicked = False
         self.game = game
-        game.gift_manager
         self.disabled = disabled
+        self.e_speed = self.BASE_E_SPEED
         super().__init__(pos=(config.GAME_SIZE_WIDTH//2 -self.SPRITE_WIDTH//2, 0), name='station', action='idle')
 
     def update(self, inputs, click_sound='click.wav'):
         super().update()
         if self.disabled:
             return
+
         if inputs['pressed'].get('mouse1'):
             self.clicked = True
+
+        self.vel = [0, 0]
+        if inputs['held'].get('a'):
+            self.vel[0] -= self.e_speed
+            self.animation.flip[0] = True
+        elif inputs['held'].get('d'):
+            self.vel[0] += self.e_speed
+            self.animation.flip[0] = False
 
         if self.clicked:
             sfx.sounds['gift_drop.wav'].play()
