@@ -4,6 +4,7 @@ from .state import State
 from ..button import Button
 from ..font import fonts
 from ..spawn_manager import SpawnManager
+from ..gift_manager import GiftManager
 from ..station import Station
 
 class Game(State):
@@ -16,15 +17,17 @@ class Game(State):
             'menu': Button(rects[0], 'back', 'basic'),
         }
         ## station initialization
-        self.station = Station()
         self.spawn_manager = SpawnManager()
+        self.gift_manager = GiftManager()
+        self.station = Station(gift_manager=self.gift_manager)
 
     def sub_update(self):
 
 
         # Update -------------------------
-        self.station.update()
+        self.station.update(inputs=self.inputs)
         self.spawn_manager.update()
+        self.gift_manager.update()
 
 
 
@@ -43,5 +46,7 @@ class Game(State):
 
         # Render -------------------------
 
-        self.station.render(self.game_surf)
         self.spawn_manager.render(self.game_surf)
+        self.gift_manager.render(self.game_surf)
+        ## Render at the end always
+        self.station.render(self.game_surf)
