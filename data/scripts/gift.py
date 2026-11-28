@@ -25,6 +25,8 @@ class Gift(PhysicsEntity):
 
     def on_collide(self, collided_entity):
 
+        self.game.timebar.tick(self.game.timebar.HITTARGT_AMOUNTMS)
+        
         def p1():
             base_particle = ParticleGenerator.TEMPLATES['sparks']['base_particle']()
             base_particle.color = (255, 100, 120)
