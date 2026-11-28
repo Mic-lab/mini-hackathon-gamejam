@@ -5,6 +5,9 @@ from ..button import Button
 from ..font import fonts
 from ..spawn_manager import SpawnManager
 from ..station import Station
+from ..particle import ParticleGenerator
+from ..animation import Animation
+from .. import colors
 
 class Game(State):
 
@@ -15,9 +18,13 @@ class Game(State):
         self.buttons = {
             'menu': Button(rects[0], 'back', 'basic'),
         }
+
+        self.particle_gens = []
+
+
         ## station initialization
         self.station = Station()
-        self.spawn_manager = SpawnManager()
+        self.spawn_manager = SpawnManager(self)
 
     def sub_update(self):
 
@@ -26,9 +33,10 @@ class Game(State):
         self.station.update()
         self.spawn_manager.update()
 
+        self.particle_gens = ParticleGenerator.update_generators(self.particle_gens)
 
-
-        self.game_surf.fill((20, 20, 20))
+        # self.game_surf.fill(colors.BG)
+        self.game_surf.blit(Animation.img_db['bg'])
 
         # Update Buttons
         for key, btn in self.buttons.items():
@@ -42,6 +50,8 @@ class Game(State):
 
 
         # Render -------------------------
+        for particle_gen in self.particle_gens:
+            particle_gen.render(self.game_surf)
 
         self.station.render(self.game_surf)
         self.spawn_manager.render(self.game_surf)

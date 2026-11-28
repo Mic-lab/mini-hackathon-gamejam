@@ -2,6 +2,7 @@ import random
 from .timer import Timer
 from .entity import PhysicsEntity
 from . import utils
+from .colors import WHITE_1
 from copy import deepcopy
 import pygame
 from pygame import Vector2
@@ -59,10 +60,10 @@ class ParticleGenerator:
 
     TEMPLATES = {
         'smoke': {
-            'base_particle': lambda: Particle(action='basic', vel=(2, 0)),
+            'base_particle': lambda: Particle(action='basic', vel=(0, -0.5), color=WHITE_1),
             'vel_randomness': 0.5,
-            'rate': 3,
-            'duration': 3
+            'rate': 1,
+            'duration': None,
         },
         'angle test': {
             'base_particle': lambda: Particle(action='arrow', vel=(0, -2), acceleration=(0, 0.05), angled=True, color=(50, 100, 240)),
