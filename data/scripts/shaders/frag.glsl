@@ -60,12 +60,13 @@ void main() {
     // }
 
     if (length(f_color.rgb - bgColor) < 0.01) {
-        vec2 texturePos = (uvs*vec2(320, 180)*vec2(1, 3) + vec2(scroll, 0)) / 320;
+        f_color *= 0.8;
+        vec2 texturePos = (uvs*vec2(320, 180)*vec2(0.5, 1) + 0.4*vec2(scroll, 0)) / 320;
         texturePos.x = mod(texturePos.x, 1);
         texturePos.y = mod(texturePos.y, 1);
         float n = texture(perlinNoise, texturePos).r;
-        if (n > 0.6);
-            f_color *= n;
+        f_color *= (1+0.5*n);
+        f_color.g *= (1+0.2*n);
     }
 
     /*

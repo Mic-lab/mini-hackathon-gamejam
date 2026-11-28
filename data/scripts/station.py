@@ -3,20 +3,23 @@ from .entity import Entity
 from . import config
 from . import sfx
 from .gift import Gift
+from .particle import ParticleGenerator
 
 class Station(Entity):
     SPRITE_WIDTH = 64
     SPRITE_HEIGHT = 64
 
-    def __init__(self, gift_manager, disabled = False):
+    def __init__(self, game, disabled = False):
         # Initialize the station with a name and location
         print("Station initialized")
         self.clicked = False
-        self.gift_manager = gift_manager
+        self.game = game
+        self.gift_manager = game.gift_manager
         self.disabled = disabled
         super().__init__((config.GAME_SIZE_WIDTH//2 -self.SPRITE_WIDTH//2, 0), 'station', 'idle')
 
     def update(self, inputs, click_sound='click.wav'):
+        super().update()
         if self.disabled:
             return
         if inputs['pressed'].get('mouse1'):

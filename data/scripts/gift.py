@@ -55,11 +55,13 @@ class Gift(PhysicsEntity):
         for i in range(1):
             for p in (p1, p2, p3):
                 particle_gen = ParticleGenerator.from_template(
-                        self.rect.center,
+                        collided_entity.rect.center,
                         'sparks',
                         base_particle=p
                         )
                 self.game.particle_gens.append(particle_gen)
+
+        collided_entity.on_gift_contact(self)
         
         self.game.shake_screen(2.5)
 

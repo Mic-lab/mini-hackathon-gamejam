@@ -21,7 +21,7 @@ class Game(State):
 
         rects = [pygame.Rect(30, 30+i*30, 80, 20) for i in range(4)]
         self.buttons = {
-            'menu': Button(rects[0], 'back', 'basic'),
+            # 'menu': Button(rects[0], 'back', 'basic'),
         }
 
         self.particle_gens = []
@@ -29,7 +29,7 @@ class Game(State):
         ## initialization
         self.spawn_manager = SpawnManager(self)
         self.gift_manager = GiftManager(self)
-        self.station = Station(self.gift_manager)
+        self.station = Station(self)
         self.cam_offset = pygame.Vector2(0, 0)
         self.timebar = TimeBar(self)
 

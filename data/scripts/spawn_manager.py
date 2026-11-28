@@ -5,13 +5,20 @@ from .timer import Timer
 from .entity import Entity, PhysicsEntity
 from .particle import ParticleGenerator
 from . import config
+import random
 
 class SpawnThing(Entity):
 
     def __init__(self, game, *args, **kwargs):
         self.game = game
         super().__init__(*args, **kwargs)
+        self.complete = False
 
+    def on_gift_contact(self, gift):
+        if self.complete: return
+        self.complete = True
+        print(self.name)
+        self.animation.set_action('complete')
     
     def on_removal(self):
         pass
@@ -56,8 +63,9 @@ class SpawnManager:
         self.game = game
         self.spawned_objs = []
         self.t = 0
-        self.rotation_speed = 3
+        self.rotation_speed = 2
         self.scroll = 0
+        self.next_t = 1
 
     def update(self):
 
@@ -72,16 +80,22 @@ class SpawnManager:
             new_objs.append(obj)
 
 
-        if 1:
-            spawned_obj = House(self.game,
-                                pos=(config.screen_size[0], config.GROUND_LEVEL),
-                                name='house', action='idle')
-            spawned_obj.real_pos[1] -= 70
-        # spawned_obj.real_pos[1] -= spawned_obj.rect.h
+        if self.t % self.next_t == 0:
 
-        # if self.t % 60 == 59:
-        if self.t % 30 == 0:
+            if 1:
+                name = random.choice(('house', 'house1', 'house2'))
+                spawned_obj = House(self.game,
+                                    pos=(config.screen_size[0], config.GROUND_LEVEL),
+                                    name=name, action='idle')
+                spawned_obj.real_pos[1] -= 70
+
+
             self.spawned_objs.append(spawned_obj)
+            self.next_t = random.randint(20, 60)
+            self.t = 0
+
+
+
 
         self.scroll += self.rotation_speed
 

@@ -14,7 +14,6 @@ class GiftManager:
         self.gifts.append(gift)
 
     def update(self):
-        self.clear_expired_gifts()
 
         # ground_obj_rects = []
         # for ground_obj in self.game.spawn_manager.spawned_objs:
@@ -22,6 +21,7 @@ class GiftManager:
 
         for gift in self.gifts:
             gift.update(self.game.spawn_manager.spawned_objs)
+        self.clear_expired_gifts()
 
     def render(self, surf, offset=(0, 0)):
         for gift in self.gifts:
