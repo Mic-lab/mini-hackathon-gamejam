@@ -9,7 +9,7 @@ class TimeBar():
     OUTTER_HEIGHT = 16
     MARGIN = 2
     HITTARGT_AMOUNTMS = 1000
-    MISSTARGT_AMOUNTMS = 100
+    MISSTARGT_AMOUNTMS = -1000
     COYOTE_TMMEMS = 300
 
     def __init__(self, game):

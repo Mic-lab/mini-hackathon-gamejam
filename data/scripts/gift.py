@@ -1,5 +1,6 @@
 import pygame
 import random
+from. import config
 from .entity import PhysicsEntity 
 from .particle import ParticleGenerator
 from .font import fonts
@@ -17,11 +18,17 @@ class Gift(PhysicsEntity):
         self.ttl = exp
         self.collided_entity = None
         self.t = 0
+        self.missed = False
 
     def update(self, rects):
         super().update(rects)
         self.ttl -= 1
         self.t += 1
+
+        if self.missed == False:
+            if self.real_pos.y > config.GAME_SIZE_HEIGHT - 16:
+                self.missed = True
+                self.game.timebar.tick(self.game.timebar.MISSTARGT_AMOUNTMS)
 
     @property
     def is_alive(self):
