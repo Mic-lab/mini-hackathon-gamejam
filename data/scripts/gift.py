@@ -1,14 +1,55 @@
 import pygame
 from .entity import PhysicsEntity 
+from .particle import ParticleGenerator
 
 class Gift(PhysicsEntity):
     SPRITE_WIDTH = 16
     SPRITE_HEIGHT = 16
 
-    def __init__(self, pos, exp):
+    def __init__(self, game, pos, exp):
+        self.game = game
         super().__init__(pos=pos, name='gift', action='idle', vel=(0, 0), acceleration=(0, 1), max_vel_y=5)
         self.ttl = exp
+        self.collided_entity = None
 
-    def update(self):
-        super().update()
+    def update(self, rects):
+        super().update(rects)
         self.ttl -= 1
+
+    @property
+    def is_alive(self):
+        if self.ttl < 0: return False
+        if self.collided_entity:
+            return False
+        return True
+
+    def on_collide(self, collided_entity):
+
+        def p1():
+            base_particle = ParticleGenerator.TEMPLATES['sparks']['base_particle']()
+            base_particle.color = (255, 100, 120)
+            return base_particle
+
+        def p2():
+            base_particle = ParticleGenerator.TEMPLATES['sparks']['base_particle']()
+            base_particle.color = (100, 255, 120)
+            return base_particle
+
+        def p3():
+            base_particle = ParticleGenerator.TEMPLATES['sparks']['base_particle']()
+            base_particle.color = (240, 240, 255)
+            return base_particle
+
+        for i in range(2):
+            for p in (p1, p2, p3):
+                particle_gen = ParticleGenerator.from_template(
+                        self.rect.center,
+                        'sparks',
+                        base_particle=p
+                        )
+                self.game.particle_gens.append(particle_gen)
+        
+        self.game.shake_screen(3)
+
+        self.collided_entity = collided_entity
+        return super().on_collide(collided_entity)
