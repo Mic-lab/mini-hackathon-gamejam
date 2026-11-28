@@ -2,6 +2,8 @@ import pygame
 import random
 from .entity import PhysicsEntity 
 from .particle import ParticleGenerator
+from .font import fonts
+from .timer import Timer
 
 class Gift(PhysicsEntity):
     SPRITE_WIDTH = 16
@@ -36,6 +38,11 @@ class Gift(PhysicsEntity):
     def on_collide(self, collided_entity):
 
         self.game.timebar.tick(self.game.timebar.HITTARGT_AMOUNTMS)
+
+        v = self.game.timebar.HITTARGT_AMOUNTMS
+        text_surf = fonts['regular'].get_surf(f'+ {v}')
+        self.game.flashing_texts.append((text_surf, Timer(60), list(self.rect.center)))
+
         
         def p1():
             base_particle = ParticleGenerator.TEMPLATES['sparks']['base_particle']()

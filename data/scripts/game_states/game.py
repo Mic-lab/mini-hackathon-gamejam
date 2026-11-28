@@ -1,4 +1,5 @@
 import pygame
+import time
 from .state import State
 # from .menu import Menu
 from ..mgl import shader_handler
@@ -13,6 +14,7 @@ from ..animation import Animation
 import random
 from .. import colors
 from .. import config
+from .. import sfx
 
 class Game(State):
 
@@ -23,6 +25,7 @@ class Game(State):
         self.buttons = {
             # 'menu': Button(rects[0], 'back', 'basic'),
         }
+        sfx.play_music('song.wav', -1)
 
         self.particle_gens = []
 
@@ -32,6 +35,8 @@ class Game(State):
         self.station = Station(self)
         self.cam_offset = pygame.Vector2(0, 0)
         self.timebar = TimeBar(self)
+        self.alive_timer_start = time.time()
+        self.flashing_texts = []
 
     def sub_update(self):
 
@@ -70,6 +75,11 @@ class Game(State):
         ## Render at the end always
         self.station.render(self.game_surf, offset=int_offset.copy())
 
+        for surf, timer, pos in self.flashing_texts:
+            pos[1] -= 1
+            pos[0] -= self.spawn_manager.rotation_speed
+            self.game_surf.blit(surf, pos)
+
         # Shader -------------------------
         shader_handler.vars['curvature'] = 1
         shader_handler.surfs['perlinNoise'] = Animation.img_db['noise']
@@ -82,4 +92,6 @@ class Game(State):
         self.cam_offset += v
 
     def on_game_over(self):
+        pygame.mixer.music.stop()
+        self.handler.run_data['time'] = time.time() - self.alive_timer_start
         self.handler.transition_to(self.handler.states.Menu)

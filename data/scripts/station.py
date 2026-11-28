@@ -26,7 +26,7 @@ class Station(PhysicsEntity):
             self.clicked = True
 
         if self.clicked:
-            sfx.sounds[click_sound].play()
+            sfx.sounds['gift_drop.wav'].play()
             self.game.gift_manager.spawn_gift((self.rect.centerx - Gift.SPRITE_WIDTH//2, self.rect.bottom))
         self.update_cleanup()
 

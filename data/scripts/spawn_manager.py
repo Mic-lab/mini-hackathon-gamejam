@@ -1,7 +1,9 @@
+import pygame
 from pygame import Vector2
+from . import colors
 
 from .timer import Timer
-
+from . import sfx
 from .entity import Entity, PhysicsEntity
 from .particle import ParticleGenerator
 from . import config
@@ -16,9 +18,11 @@ class SpawnThing(Entity):
 
     def on_gift_contact(self, gift):
         if self.complete: return
+        sfx.sounds['success.wav'].play()
         self.complete = True
         print(self.name)
         self.animation.set_action('complete')
+        self.game.spawn_manager.circles.append((self, Timer(30)))
     
     def on_removal(self):
         pass
@@ -66,6 +70,7 @@ class SpawnManager:
         self.rotation_speed = 2
         self.scroll = 0
         self.next_t = 1
+        self.circles = []
 
     def update(self):
 
@@ -101,6 +106,14 @@ class SpawnManager:
 
         self.t += 1
 
+        for house, timer in self.circles:
+            timer.update()
+
     def render(self, surf, offset=(0, 0)):
         for obj in self.spawned_objs:
             obj.render(surf, offset=offset)
+
+        for house, timer in self.circles:
+            w = 20
+            r = 20*(timer.ratio)
+            # pygame.draw.circle(surf, colors.RED_1, house.rect.center, r, w)

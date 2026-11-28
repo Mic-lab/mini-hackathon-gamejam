@@ -30,8 +30,8 @@ class Menu(State):
         self.particle_gens = []
 
         if self.handler.run_data:
-            time_alive = self.handler.run_data['time']
-            self.text = fonts['basic'].get_surf(time_alive, color=(0, 150, 200))
+            time_alive = round(self.handler.run_data['time'], 2)
+            self.text = fonts['basic'].get_surf(f'Alive for {time_alive} s', color=(0, 150, 200))
         else:
             self.text = fonts['basic'].get_surf('', color=(0, 150, 200))
 
@@ -43,7 +43,7 @@ class Menu(State):
         if self.inputs['pressed'].get('mouse3'):
             self.timer.reset()
 
-        self.game_surf.fill(colors.BG)
+        self.game_surf.fill((20, 40, 25))
 
         if self.inputs['pressed'].get('mouse1') and 0:
 
@@ -116,7 +116,7 @@ class Menu(State):
 
                         self.buttons['scale'].disable()
 
-        self.game_surf.blit(self.text, (50, 200))
+        self.game_surf.blit(self.text, (150, 20))
 
         text = [f'{round(self.handler.clock.get_fps())} fps',
                 ]
