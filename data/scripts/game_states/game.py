@@ -7,6 +7,7 @@ from ..font import fonts
 from ..spawn_manager import SpawnManager
 from ..gift_manager import GiftManager
 from ..station import Station
+from ..timebar import TimeBar
 from ..particle import ParticleGenerator
 from ..animation import Animation
 import random
@@ -25,11 +26,12 @@ class Game(State):
 
         self.particle_gens = []
 
-        ## station initialization
+        ## initialization
         self.spawn_manager = SpawnManager(self)
         self.gift_manager = GiftManager(self)
         self.station = Station(self.gift_manager)
         self.cam_offset = pygame.Vector2(0, 0)
+        self.timebar = TimeBar(self)
 
     def sub_update(self):
 
@@ -37,6 +39,7 @@ class Game(State):
         self.station.update(inputs=self.inputs)
         self.spawn_manager.update()
         self.gift_manager.update()
+        self.timebar.update()
 
         self.particle_gens = ParticleGenerator.update_generators(self.particle_gens)
 
@@ -64,6 +67,7 @@ class Game(State):
         print(self.cam_offset)
         self.spawn_manager.render(self.game_surf, offset=self.cam_offset.copy())
         self.gift_manager.render(self.game_surf, offset=self.cam_offset.copy())
+        self.timebar.render(self.game_surf, offset=self.cam_offset.copy())
         ## Render at the end always
         self.station.render(self.game_surf, offset=self.cam_offset.copy())
 
