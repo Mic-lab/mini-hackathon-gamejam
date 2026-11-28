@@ -1,3 +1,4 @@
+# Test
 import sys
 import pygame
 from data.scripts import config
