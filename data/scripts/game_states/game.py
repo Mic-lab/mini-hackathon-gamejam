@@ -20,7 +20,7 @@ from ..timer import Timer
 
 class Game(State):
 
-    BOSS_TRANSITION_START = config.fps * 10
+    BOSS_TRANSITION_START = config.fps * 5
     BOSS_TRANSITION_DURATION = config.fps * 5
 
     def __init__(self, *args, **kwargs):
@@ -129,10 +129,14 @@ class Game(State):
         self.handler.transition_to(self.handler.states.Menu)
 
     def on_boss_transition_start(self):
+        if (self.transitionFlags[0] == True):
+            return
         self.spawn_manager.disabled = True
         self.transitionFlags[0] = True
 
     def on_boss_transition_end(self):
+        if (self.transitionFlags[1] == True):
+            return
         self.spawn_manager.disabled = True
         self.spawn_boss()
         self.transitionFlags[1] = True
