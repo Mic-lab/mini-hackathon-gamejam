@@ -57,6 +57,7 @@ class SpawnManager:
         self.spawned_objs = []
         self.t = 0
         self.rotation_speed = 3
+        self.scroll = 0
 
     def update(self):
 
@@ -75,12 +76,14 @@ class SpawnManager:
             spawned_obj = House(self.game,
                                 pos=(config.screen_size[0], config.GROUND_LEVEL),
                                 name='house', action='idle')
-            spawned_obj.real_pos[1] -= 60
+            spawned_obj.real_pos[1] -= 70
         # spawned_obj.real_pos[1] -= spawned_obj.rect.h
 
         # if self.t % 60 == 59:
         if self.t % 30 == 0:
             self.spawned_objs.append(spawned_obj)
+
+        self.scroll += self.rotation_speed
 
         self.t += 1
 

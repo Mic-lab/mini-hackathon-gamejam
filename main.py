@@ -26,6 +26,8 @@ class GameHandler:
         self.set_state(self.states.Game)
         self.transition = Transition()
 
+        self.run_data = {}
+
     def set_canvas_size(self, size):
         self.canvas = pygame.Surface(size)
         self.game_pan = self.get_game_pan()
