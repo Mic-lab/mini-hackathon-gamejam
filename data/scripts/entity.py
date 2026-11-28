@@ -58,6 +58,9 @@ class PhysicsEntity(Entity):
                                      'down': False,
                                      'left': False}
 
+    def on_collide(self, collided_entity):
+        pass
+
     @property
     def angle(self):
         angle = self.vel.angle_to(Vector2(1, 0))
@@ -73,8 +76,8 @@ class PhysicsEntity(Entity):
 
         return output
 
-    def move(self, rects):
-        if not rects:
+    def move(self, entities):
+        if not entities:
             self.real_pos += self.vel
             return
 
@@ -84,14 +87,15 @@ class PhysicsEntity(Entity):
                                      'left': False}
 
         for axis in range(2):
-            self.resolve_collisions(axis, rects)
+            self.resolve_collisions(axis, entities)
 
-    def resolve_collisions(self, axis, rects):
+    def resolve_collisions(self, axis, entities):
         # NOTE: Instead of breaking when finding tiles, it can also be useful
         # to append all collided tiles to the collisions directions
         self.real_pos[axis] += self.vel[axis]
         direction = None
-        for rect in rects:
+        for e in entities:
+            rect = e.rect
             if self.rect.colliderect(rect):
                 if axis == 0:
                     if self.vel[0] > 0:
@@ -118,6 +122,7 @@ class PhysicsEntity(Entity):
                 v[axis] = delta
                 self.change_pos(-v)
                 if direction: self.collision_directions[direction] = True
+                self.on_collide(e)
                 return
 
 

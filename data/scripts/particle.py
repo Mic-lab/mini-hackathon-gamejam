@@ -86,9 +86,9 @@ class ParticleGenerator:
             'duration': 8,
         },
         'sparks': {
-            'base_particle': lambda: Particle(action='spark', friction=0.98, vel=(8, 0), color=(255, 250, 220), angled=True),
+            'base_particle': lambda: Particle(action='spark', friction=0.96, vel=(0, 0), color=(255, 250, 220), angled=True),
             'vel_randomness': 1,
-            'rate': 2,
+            'rate': 1,
             'duration': 1,
         },
     }
@@ -139,9 +139,9 @@ class ParticleGenerator:
             return True
         if not self.timer.done: self.timer.update()
 
-    def render(self, surf):
+    def render(self, surf, offset=(0, 0)):
         for particle in self.particles:
-            particle.render(surf)
+            particle.render(surf, offset)
 
     @staticmethod
     def update_generators(generators):

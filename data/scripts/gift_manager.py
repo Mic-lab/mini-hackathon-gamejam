@@ -4,25 +4,31 @@ from .gift import Gift
 GIFT_EXP_FRAMES = 300
 
 class GiftManager:
-    def __init__(self):
+    def __init__(self, game):
+        self.game = game
         self.gifts = []
         self.expframes = GIFT_EXP_FRAMES
 
     def spawn_gift(self, pos):
-        gift = Gift(pos, self.expframes)
+        gift = Gift(self.game, pos, self.expframes)
         self.gifts.append(gift)
 
     def update(self):
         self.clear_expired_gifts()
-        for gift in self.gifts:
-            gift.update()
 
-    def render(self, surf):
+        # ground_obj_rects = []
+        # for ground_obj in self.game.spawn_manager.spawned_objs:
+        #     ground_obj_rects.append(ground_obj.rect)
+
         for gift in self.gifts:
-            gift.render(surf)
+            gift.update(self.game.spawn_manager.spawned_objs)
+
+    def render(self, surf, offset=(0, 0)):
+        for gift in self.gifts:
+            gift.render(surf, offset)
 
     def clear_gifts(self):
         self.gifts = []
 
     def clear_expired_gifts(self):
-        self.gifts = [gift for gift in self.gifts if gift.ttl > 0]
+        self.gifts = [gift for gift in self.gifts if gift.is_alive]

@@ -29,4 +29,4 @@ class Station(Entity):
 
     def update_cleanup(self):
         self.clicked = False
-        print("Station cleaned up")
+        # print("Station cleaned up")

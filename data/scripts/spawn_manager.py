@@ -78,7 +78,8 @@ class SpawnManager:
             spawned_obj.real_pos[1] -= 60
         # spawned_obj.real_pos[1] -= spawned_obj.rect.h
 
-        if self.t % 60 == 59:
+        # if self.t % 60 == 59:
+        if self.t % 30 == 0:
             self.spawned_objs.append(spawned_obj)
 
         self.t += 1
