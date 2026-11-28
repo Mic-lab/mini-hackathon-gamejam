@@ -5,6 +5,7 @@ from .entity import PhysicsEntity
 from . import sfx
 from .font import fonts
 from .particle import ParticleGenerator
+from . import config
 
 class Boss(PhysicsEntity):
 
@@ -12,10 +13,13 @@ class Boss(PhysicsEntity):
         self.game = game
         name = 'boss'
         super().__init__(pos=pos, name=name, action='idle')
-        self.max_vel = 5
+        self.max_vel = 4
         self.invincible_timer = Timer(60)
         self.hp = 200
         self.complete = True
+
+        self.state = 'idle'
+        self.state_timer = Timer(120)
 
     def on_removal(self):
         pass
@@ -23,17 +27,47 @@ class Boss(PhysicsEntity):
     def update(self, entities=None):
         super().update(entities)
         station = self.game.station
-        dist = pygame.Vector2(self.rect.center) - station.rect.center
-        dist *= -1
 
-        if dist:
-            dist.scale_to_length(0.1)
-        else:
-            dist = pygame.Vector2(0.1, 0)
+        if self.state == 'chase':
+            dist = pygame.Vector2(self.rect.center) - station.rect.center
+            dist *= -1
 
-        dist: pygame.Vector2
-        self.vel += dist
+            if dist:
+                dist.scale_to_length(0.1)
+            else:
+                dist = pygame.Vector2(0.1, 0)
+
+            dist: pygame.Vector2
+            self.vel += dist
+
+        elif self.state == 'idle':
+
+            dist = pygame.Vector2(self.rect.center) - 0.5*pygame.Vector2(config.GAME_SIZE) - (40, 40) + (0, 100)
+            dist *= -1
+
+            if dist:
+                dist.scale_to_length(0.1)
+            else:
+                dist = pygame.Vector2(0.1, 0)
+
+            dist: pygame.Vector2
+            self.vel += dist
+
+
+
         self.invincible_timer.update()
+
+        self.state_timer.update()
+        if self.state_timer.done:
+            self.state_timer.reset()
+            if self.state == 'chase':
+                self.state = 'idle'
+                self.state_timer.duration = 60*6
+            else:
+                self.state = 'chase'
+                self.state_timer.duration = 120
+
+
 
     def on_collide(self, collided_entity):
         if collided_entity is self.game.station:
