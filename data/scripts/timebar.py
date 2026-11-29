@@ -32,7 +32,10 @@ class TimeBar():
 
     def update(self):
         self.fill_percent = self.time / TimeBar.MAX_TIMEMS 
-        self.tick(-(1000/config.fps))
+        
+        if (self.auto_tick_disabled == False):
+            self.tick(-(1000/config.fps))
+
         ## check for game over
         if self.game_over_triggered == False:
             if (self.time <= 0 - self.COYOTE_TMMEMS):
@@ -48,5 +51,5 @@ class TimeBar():
         
         offset_pos = self.pos + offset
         pygame.draw.rect(surf, colors.BLUE_1, (offset_pos, (self.OUTTER_WIDTH, self.OUTTER_HEIGHT)))
-        inner_width = max(0,(self.OUTTER_WIDTH-self.MARGIN*2)*self.fill_percent)
+        inner_width = max(1,(self.OUTTER_WIDTH-self.MARGIN*2)*self.fill_percent)
         pygame.draw.rect(surf, inner_color, ((offset_pos.x+self.MARGIN, offset_pos.y+self.MARGIN), (inner_width, self.OUTTER_HEIGHT-self.MARGIN*2)))

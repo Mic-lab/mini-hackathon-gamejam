@@ -21,7 +21,6 @@ from ..timer import Timer
 class Game(State):
 
     BOSS_TRANSITION_START = config.fps * 5
-    BOSS_TRANSITION_DURATION = config.fps * 5
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -43,10 +42,11 @@ class Game(State):
         self.alive_timer_start = time.time()
         self.flashing_texts = []
         self.bossTransitionTimerStart = Timer(self.BOSS_TRANSITION_START)
-        self.bossTransitionTimerEnd = Timer(self.BOSS_TRANSITION_START + self.BOSS_TRANSITION_DURATION)
+        self.bossTransitionTimerEnd = Timer(self.bossTransitionTimerStart.duration + config.fps * 5)
         self.boss = None
         # 0 = boss start, 1 = boss end
         self.transitionFlags = [False, False]
+        self.disable_missed = False
 
     def spawn_boss(self):
         self.boss = Boss(self, (100, 100))
@@ -132,7 +132,9 @@ class Game(State):
         if (self.transitionFlags[0] == True):
             return
         self.spawn_manager.disabled = True
+        self.timebar.auto_tick_disabled = True
         self.transitionFlags[0] = True
+        self.disable_missed = True
 
     def on_boss_transition_end(self):
         if (self.transitionFlags[1] == True):

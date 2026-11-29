@@ -28,10 +28,7 @@ class Gift(PhysicsEntity):
         self.t += 1
 
         if self.missed == False:
-            if self.real_pos.y > config.GAME_SIZE_HEIGHT - 16:
-                self.missed = True
-                self.game.timebar.tick(self.game.timebar.MISSTARGT_AMOUNTMS)
-                sfx.sounds['error.wav'].play()
+            self.on_missed()
 
     @property
     def is_alive(self):
@@ -54,8 +51,17 @@ class Gift(PhysicsEntity):
 
         self.game.timebar.tick(self.game.timebar.HITTARGT_AMOUNTMS)
         collided_entity.on_gift_contact(self)
-        
+
         print(type(collided_entity) == House)
         
         self.collided_entity = collided_entity
         return super().on_collide(collided_entity)
+
+    def on_missed(self):
+        if (self.game.disable_missed == True):
+            return
+        if self.real_pos.y > config.GAME_SIZE_HEIGHT - 16:
+            self.missed = True
+            self.game.timebar.tick(self.game.timebar.MISSTARGT_AMOUNTMS)
+            sfx.sounds['error.wav'].play()
+        
