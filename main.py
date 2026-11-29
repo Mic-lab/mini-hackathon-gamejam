@@ -19,14 +19,14 @@ class GameHandler:
         Animation.load_db()
         sfx.init_custom_music()
 
+        self.run_data = {}
         self.states = game_states
         self.set_canvas_size(config.GAME_SIZE)
         self.clock = pygame.time.Clock()
         self.inputs = {'pressed': {}, 'released': {}, 'held': {}}
-        self.set_state(self.states.Game)
+        self.set_state(self.states.Menu)
         self.transition = Transition()
 
-        self.run_data = {}
 
     def set_canvas_size(self, size):
         self.canvas = pygame.Surface(size)

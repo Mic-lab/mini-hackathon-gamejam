@@ -159,6 +159,7 @@ class Game(State):
     def on_boss_transition_start(self):
         if (self.transitionFlags[0] == True):
             return
+        pygame.mixer.music.fadeout(1000)
         self.spawn_manager.disabled = True
         self.transitionFlags[0] = True
         self.disable_missed = True
@@ -177,4 +178,4 @@ class Game(State):
         self.transitionFlags[3] = True
 
     def on_auto_tick_end(self):
-        self.timebar.auto_tick_disabled = True
+        self.timebar.auto_tick_disabled = False
