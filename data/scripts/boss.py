@@ -94,7 +94,7 @@ class Boss(PhysicsEntity):
         if collided_entity is self.game.station:
             if not self.invincible_timer.done: return
             self.invincible_timer.reset()
-            self.game.timebar.tick(self.game.timebar.MISSTARGT_AMOUNTMS)
+            self.game.timebar.tick(self.game.timebar.MISSTARGT_AMOUNTMS*2)
 
         return super().on_collide(collided_entity)
 
