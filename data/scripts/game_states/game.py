@@ -20,7 +20,7 @@ from ..timer import Timer
 
 class Game(State):
 
-    BOSS_TRANSITION_START = config.fps * 5
+    BOSS_TRANSITION_START = config.fps * 40
 
 
     def __init__(self, *args, **kwargs):
@@ -171,6 +171,7 @@ class Game(State):
         self.spawn_boss()
         self.timebar.auto_tick_disabled = False
         self.transitionFlags[1] = True
+        self.disable_missed = False
 
     def on_bar_refill_start(self):
         self.transitionFlags[2] = True
