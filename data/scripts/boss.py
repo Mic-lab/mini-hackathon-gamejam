@@ -15,17 +15,23 @@ class Boss(PhysicsEntity):
         super().__init__(pos=pos, name=name, action='idle')
         self.max_vel = 4
         self.invincible_timer = Timer(60)
-        self.hp = 200
+        self.hp = 130
+        # self.hp = 5 # TEMPORARY
         self.complete = True
 
         self.state = 'idle'
         self.state_timer = Timer(120)
+        self.dead = False
 
     def on_removal(self):
         pass
 
     def update(self, entities=None):
         super().update(entities)
+
+        if self.animation.action == 'hit' and self.animation.game_frame >= 2:
+            self.animation.set_action('idle')
+
         station = self.game.station
 
         if self.state == 'chase':
@@ -42,16 +48,31 @@ class Boss(PhysicsEntity):
 
         elif self.state == 'idle':
 
-            dist = pygame.Vector2(self.rect.center) - 0.5*pygame.Vector2(config.GAME_SIZE) - (40, 40) + (0, 100)
+            dist = pygame.Vector2(self.rect.center) - 0.5*pygame.Vector2(config.GAME_SIZE) - (40, 40) - (0, 40)
             dist *= -1
 
             if dist:
-                dist.scale_to_length(0.1)
+                dist.scale_to_length(0.2)
             else:
                 dist = pygame.Vector2(0.1, 0)
 
             dist: pygame.Vector2
             self.vel += dist
+        
+        elif self.state == 'dead':
+            self.animation.set_action('hit')
+            dist = pygame.Vector2(self.rect.center) - 0.5*pygame.Vector2(config.GAME_SIZE) - (40, 40) - (0, 200)
+            dist *= -1
+
+            if dist:
+                dist.scale_to_length(0.2)
+            else:
+                dist = pygame.Vector2(0.1, 0)
+
+            dist: pygame.Vector2
+            self.vel += dist
+            if self.state_timer.frame >= 60:
+                self.game.on_boss_dead()
 
 
 
@@ -77,12 +98,25 @@ class Boss(PhysicsEntity):
 
         return super().on_collide(collided_entity)
 
+    def die(self):
+        if self.dead: return
+        self.dead = True
+        self.state = 'dead'
+        self.state_timer.duration = 60*200
+        self.state_timer.reset()
+        pygame.mixer.music.stop()
+        sfx.sounds['boss_defeat.wav'].play()
+
     def on_gift_contact(self, gift):
         self.hp -= 1
+        print(self.hp)
+        if self.hp <= 0:
+            self.die()
+
 
 
         sfx.sounds['success.wav'].play()
-        # self.animation.set_action('complete')
+        self.animation.set_action('hit')
         self.game.spawn_manager.circles.append((self, Timer(20)))
 
 

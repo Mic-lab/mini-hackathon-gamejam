@@ -22,6 +22,7 @@ class Game(State):
 
     BOSS_TRANSITION_START = config.fps * 5
 
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -51,7 +52,14 @@ class Game(State):
         self.transitionFlags = [False, False, False, False]
         self.disable_missed = False
 
+    def on_boss_dead(self):
+        self.handler.run_data['win'] = True
+        pygame.mixer.music.stop()
+        self.handler.run_data['time'] = time.time() - self.alive_timer_start
+        self.handler.transition_to(self.handler.states.Menu)
+
     def spawn_boss(self):
+        sfx.play_music('boss.wav')
         self.boss = Boss(self, (100, 100))
 
     def sub_update(self):
