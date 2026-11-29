@@ -23,7 +23,7 @@ class Menu(State):
         self.buttons = {
             'game': Button(get_rect(0), 'Play', 'basic'),
             'scale': Button(get_rect(1), f'Window Scale', 'basic'),
-            'fullscreen': Button(get_rect(2), f'Fullscreen', 'basic')
+            # 'fullscreen': Button(get_rect(2), f'Fullscreen', 'basic')
         }
 
         self.timer = Timer(20, done=True)

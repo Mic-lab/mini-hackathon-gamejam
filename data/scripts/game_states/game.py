@@ -23,9 +23,6 @@ class Game(State):
     BOSS_TRANSITION_START = config.fps * 5
     BOSS_TRANSITION_DURATION = config.fps * 5
 
-    # TEMPORARY
-    BOSS_TRANSITION_START = config.fps * 0.5
-    BOSS_TRANSITION_DURATION = config.fps * 0.5
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

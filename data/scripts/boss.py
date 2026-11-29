@@ -16,7 +16,7 @@ class Boss(PhysicsEntity):
         self.max_vel = 4
         self.invincible_timer = Timer(60)
         self.hp = 130
-        self.hp = 5 # TEMPORARY
+        # self.hp = 5 # TEMPORARY
         self.complete = True
 
         self.state = 'idle'
@@ -60,7 +60,6 @@ class Boss(PhysicsEntity):
             self.vel += dist
         
         elif self.state == 'dead':
-            print('I AM DEAD')
             self.animation.set_action('hit')
             dist = pygame.Vector2(self.rect.center) - 0.5*pygame.Vector2(config.GAME_SIZE) - (40, 40) - (0, 200)
             dist *= -1
@@ -73,7 +72,6 @@ class Boss(PhysicsEntity):
             dist: pygame.Vector2
             self.vel += dist
             if self.state_timer.frame >= 60:
-                print("TRANSITIONING")
                 self.game.on_boss_dead()
 
 
