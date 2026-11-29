@@ -46,10 +46,10 @@ class Game(State):
         self.bossTransitionAutoTickEndTimer = Timer(self.bossTransitionTimerStart.duration + 2 * config.fps)
         self.barRefilTransitionTimerStart = Timer(self.bossTransitionAutoTickEndTimer.duration + config.fps * 3)
         self.barRefilTransitionTimerEnd = Timer(self.barRefilTransitionTimerStart.duration + config.fps * 2)
-        self.bossTransitionTimerEnd = Timer(self.barRefilTransitionTimerEnd.duration + config.fps * 3)
+        self.bossTransitionTimerEnd = Timer(self.barRefilTransitionTimerEnd.duration + config.fps * 1)
         self.boss = None
         # 0 = boss start, 1 = boss end
-        self.transitionFlags = [False, False, False, False]
+        self.transitionFlags = [False, False, False, False, False]
         self.disable_missed = False
 
     def on_boss_dead(self):
@@ -59,7 +59,7 @@ class Game(State):
         self.handler.transition_to(self.handler.states.Menu)
 
     def spawn_boss(self):
-        sfx.play_music('boss.wav')
+        sfx.play_music('boss.wav', -1)
         self.boss = Boss(self, (100, 100))
 
     def sub_update(self):
@@ -179,4 +179,7 @@ class Game(State):
         self.transitionFlags[3] = True
 
     def on_auto_tick_end(self):
-        self.timebar.auto_tick_disabled = False
+        if(self.transitionFlags[4] == True):
+            return
+        self.timebar.auto_tick_disabled = True
+        self.transitionFlags[4] = True
