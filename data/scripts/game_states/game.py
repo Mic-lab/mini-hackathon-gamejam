@@ -42,10 +42,13 @@ class Game(State):
         self.alive_timer_start = time.time()
         self.flashing_texts = []
         self.bossTransitionTimerStart = Timer(self.BOSS_TRANSITION_START)
-        self.bossTransitionTimerEnd = Timer(self.bossTransitionTimerStart.duration + config.fps * 5)
+        self.bossTransitionAutoTickEndTimer = Timer(self.bossTransitionTimerStart.duration + 2 * config.fps)
+        self.barRefilTransitionTimerStart = Timer(self.bossTransitionAutoTickEndTimer.duration + config.fps * 3)
+        self.barRefilTransitionTimerEnd = Timer(self.barRefilTransitionTimerStart.duration + config.fps * 2)
+        self.bossTransitionTimerEnd = Timer(self.barRefilTransitionTimerEnd.duration + config.fps * 3)
         self.boss = None
         # 0 = boss start, 1 = boss end
-        self.transitionFlags = [False, False]
+        self.transitionFlags = [False, False, False, False]
         self.disable_missed = False
 
     def spawn_boss(self):
@@ -60,12 +63,29 @@ class Game(State):
         self.timebar.update()
         self.bossTransitionTimerStart.update()
         self.bossTransitionTimerEnd.update()
+        self.barRefilTransitionTimerStart.update()
+        self.barRefilTransitionTimerEnd.update()
+        self.bossTransitionAutoTickEndTimer.update()
 
         if (self.bossTransitionTimerStart.done):
             self.on_boss_transition_start()
 
         if (self.bossTransitionTimerEnd.done):
             self.on_boss_transition_end()
+
+        if (self.barRefilTransitionTimerStart.done):
+            self.on_bar_refill_start()
+
+        if (self.barRefilTransitionTimerEnd.done):
+            self.on_bar_refill_end()
+
+        if (self.bossTransitionAutoTickEndTimer.done):
+            self.on_auto_tick_end()
+
+        if (self.transitionFlags[2] == True and self.transitionFlags[3] == False):
+            duration = self.barRefilTransitionTimerEnd.duration - self.barRefilTransitionTimerStart.duration
+            tick = self.timebar.MAX_TIMEMS // duration + 1
+            self.timebar.tick(tick)
 
         self.particle_gens = ParticleGenerator.update_generators(self.particle_gens)
 
@@ -132,7 +152,6 @@ class Game(State):
         if (self.transitionFlags[0] == True):
             return
         self.spawn_manager.disabled = True
-        self.timebar.auto_tick_disabled = True
         self.transitionFlags[0] = True
         self.disable_missed = True
 
@@ -142,3 +161,12 @@ class Game(State):
         self.spawn_manager.disabled = True
         self.spawn_boss()
         self.transitionFlags[1] = True
+
+    def on_bar_refill_start(self):
+        self.transitionFlags[2] = True
+
+    def on_bar_refill_end(self):
+        self.transitionFlags[3] = True
+
+    def on_auto_tick_end(self):
+        self.timebar.auto_tick_disabled = True
