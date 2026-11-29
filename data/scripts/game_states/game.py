@@ -168,6 +168,7 @@ class Game(State):
             return
         self.spawn_manager.disabled = True
         self.spawn_boss()
+        self.timebar.auto_tick_disabled = False
         self.transitionFlags[1] = True
 
     def on_bar_refill_start(self):
