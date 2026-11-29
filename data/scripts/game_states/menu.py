@@ -31,7 +31,10 @@ class Menu(State):
 
         if self.handler.run_data:
             time_alive = round(self.handler.run_data['time'], 2)
-            self.text = fonts['basic'].get_surf(f'Alive for {time_alive} s', color=(0, 150, 200))
+            text = f'Alive for {time_alive} s'
+            if self.handler.run_data.get('win'):
+                text += '\nYOU WIN!!! Thanks for playing'
+            self.text = fonts['basic'].get_surf(text, color=(0, 150, 200))
         else:
             self.text = fonts['basic'].get_surf('', color=(0, 150, 200))
 
@@ -123,6 +126,6 @@ class Menu(State):
 
         self.game_surf.blit(fonts['basic'].get_surf('\n'.join(text)), (0, 0))
 
-        shader_handler.vars['caTimer'] = 1-self.timer.ratio ** 0.5
+        # shader_handler.vars['caTimer'] = 1-self.timer.ratio ** 0.5
 
         self.timer.update()
